@@ -1,0 +1,48 @@
+project:
+  name: DC AI
+  version: 0.1.0
+  description: Trustworthy traffic safety AI with human-in-the-loop safeguards.
+
+data:
+  raw_data_path: data/raw/CarAccident.csv
+  processed_data_path: data/processed/processed_data.parquet
+  profile_report_path: reports/data_profile.json
+  model_report_path: reports/model_report.json
+  source:
+    name: 대한민국 공공데이터포털 / 한국도로교통공단
+    url: https://www.data.go.kr
+    license_note: 사용 전 데이터셋별 이용조건을 반드시 확인하세요.
+  unit_note: 대상 데이터 단위를 설정 파일에 명시하세요.
+
+schema:
+  # 실제 제공된 데이터 기준 기본 매핑
+  column_mapping:
+    region: 시군구
+    month: 발생년월
+    weekday: null
+    hour: null
+    road_type: 도로형태
+    year: null
+    date: null
+  target_column: 경상자수
+  time_column: null
+
+model:
+  test_recent_ratio: 0.2
+  random_seed: 42
+  risk_quantiles: [0.5, 0.75, 0.9]
+
+dc_ai:
+  thresholds:
+    safe_min: 90
+    warning_min: 70
+  score_weights:
+    data_quality: 0.25
+    training_coverage: 0.20
+    ood: 0.20
+    stability: 0.20
+    calibration: 0.15
+  min_training_coverage_count: 20
+
+ui:
+  disclaimer: 공공데이터 기반 연구/예측 결과이며 실제 안전을 보장하지 않습니다.
