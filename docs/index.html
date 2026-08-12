@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DC Road AI</title>
+    <meta name="description" content="GuardianRoadAI - DC Road AI landing page" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="badge">Trustworthy AI for Traffic Safety</p>
+        <h1>DC Road AI</h1>
+        <p class="subtitle">AI가 판단하기 전에, 그 판단을 다시 검증합니다.</p>
+        <a class="primary-btn" href="#features">교통안전 분석 시작</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="features" class="panel">
+        <div class="panel-head">
+          <h2>핵심 기능</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="tag tag-green">Prediction AI</span>
+            <h3>교통사고 건수 예측</h3>
+            <p>시계열 패턴과 지역/시간/도로 특성을 기반으로 사고량을 예측합니다.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag tag-orange">DC AI</span>
+            <h3>신뢰성 검증</h3>
+            <p>데이터 품질, 학습 범위, OOD, 안정성, Calibration을 종합해 SAFE / WARNING / HUMAN_REVIEW를 판단합니다.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag tag-red">Human-in-the-loop</span>
+            <h3>안전 우선 판단</h3>
+            <p>불확실한 입력은 자동판단을 중단하고 인간 검토가 필요한 상태로 전환합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>프로젝트 소개</h2>
+        <div class="info-box">
+          <p>이 프로젝트는 공공 교통사고 데이터를 기반으로 한 신뢰 가능한 도로 안전 AI 시스템입니다.</p>
+          <ul>
+            <li>예측 모델이 생성한 결과를 DC AI가 다시 검증합니다.</li>
+            <li>데이터 신뢰성이 낮거나 이상치가 많은 경우 경고를 발생시킵니다.</li>
+            <li>모델이 판단을 남발하지 않도록 인간 검토 루프를 구성했습니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>실행 방식</h2>
+        <pre class="mono-box">pip install -r requirements.txt
+uvicorn app.main:app --reload</pre>
+        <p class="muted">브라우저에서 <strong>http://127.0.0.1:8000</strong> 에서 실제 앱을 실행할 수 있습니다.</p>
+      </section>
+    </main>
+  </body>
+</html>
